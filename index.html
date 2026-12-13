@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffeaf1" />
+  <title>I'm So Sorry 🥺💖 Forgive Me?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Floating ambient hearts & sparkles -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div id="floatingHearts" class="floating-hearts"></div>
+  </div>
+
+  <!-- Confetti canvas for Yes celebration -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sound / Music toggle pill -->
+  <div class="top-bar">
+    <span id="musicHint" class="music-hint">Tap anywhere for sweet music 🎶</span>
+    <button id="soundToggle" class="sound-pill" type="button" aria-label="Toggle background music and cute sound effects">
+      <span class="sound-icon">🎵</span>
+      <span class="sound-label">Music On</span>
+    </button>
+  </div>
+
+  <main class="page-wrap">
+    <!-- ==================== STAGE 0: CUTE OPENING ENVELOPE ==================== -->
+    <section id="introStage" class="card intro-card" aria-live="polite">
+      <div class="card-stickers" aria-hidden="true">
+        <span class="sticker s-tl">🌸</span>
+        <span class="sticker s-tr">🎀</span>
+      </div>
+      <div class="card-ribbon">✨ Special Delivery For You 💌</div>
+
+      <div id="envelopeWrap" class="envelope-wrap" role="button" tabindex="0" aria-label="Tap to open cute apology letter">
+        <div class="envelope-sparkles" aria-hidden="true">
+          <span class="esp e1">✨</span>
+          <span class="esp e2">💗</span>
+          <span class="esp e3">🌸</span>
+          <span class="esp e4">✨</span>
+        </div>
+
+        <!-- Tiny cute peeking bear ears behind envelope -->
+        <div class="peek-bear" aria-hidden="true">
+          <div class="peek-ear left"></div>
+          <div class="peek-ear right"></div>
+          <div class="peek-head">
+            <span class="peek-eye left"></span>
+            <span class="peek-eye right"></span>
+            <span class="peek-blush left"></span>
+            <span class="peek-blush right"></span>
+            <span class="peek-nose"></span>
+          </div>
+        </div>
+
+        <div class="envelope-body">
+          <div class="letter-sheet">
+            <span class="letter-mini-heart">💖</span>
+            <span class="letter-mini-text">I'm Sorry...</span>
+          </div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal" aria-hidden="true">💗</div>
+        </div>
+      </div>
+
+      <h1 class="title intro-title">A Tiny Note From My Heart 🍓💕</h1>
+      <p class="subtitle intro-subtitle">
+        A super sorry little teddy bear &amp; a protective bunny are waiting inside for you...
+        tap to open your cute surprise! 🥺✨
+      </p>
+
+      <button id="openLetterBtn" class="btn btn-yes btn-open-letter" type="button">
+        Open Cute Letter 💌✨
+      </button>
+    </section>
+
+    <!-- ==================== STAGE 1: APOLOGY & INTERACTIVE BUNNY ==================== -->
+    <section id="apologyStage" class="card apology-card hidden" aria-live="polite">
+      <div class="card-stickers" aria-hidden="true">
+        <span class="sticker s-tl">🍓</span>
+        <span class="sticker s-tr">🎀</span>
+      </div>
+      <div class="card-ribbon">💌 A Tiny Apology For You</div>
+
+      <!-- Cutest Teddy Bear Showcase -->
+      <div class="teddy-showcase">
+        <div class="teddy-glow"></div>
+        <div id="teddyFrame" class="gif-frame teddy-frame" role="button" tabindex="0" aria-label="Pat the cute sorry teddy bear">
+          <img
+            id="sorryBearImg"
+            class="hero-gif"
+            src="https://media.tenor.com/7TcUEDlD8AgAAAAj/brown-bear.gif"
+            alt="Cute brown teddy bear saying I'm sorry"
+            referrerpolicy="no-referrer"
+          />
+          <!-- Offline / fallback ultra-cute animated SVG teddy bear -->
+          <div id="sorryBearFallback" class="svg-fallback hidden" aria-hidden="true">
+            <svg viewBox="0 0 220 200" class="kawaii-bear-svg">
+              <!-- Ears -->
+              <circle cx="62" cy="54" r="24" fill="#c68652" />
+              <circle cx="62" cy="54" r="13" fill="#f7b7c8" />
+              <circle cx="158" cy="54" r="24" fill="#c68652" />
+              <circle cx="158" cy="54" r="13" fill="#f7b7c8" />
+              <!-- Body -->
+              <ellipse cx="110" cy="148" rx="52" ry="42" fill="#c68652" />
+              <ellipse cx="110" cy="152" rx="33" ry="28" fill="#f7dfc9" />
+              <!-- Head -->
+              <ellipse cx="110" cy="92" rx="58" ry="48" fill="#d49562" />
+              <!-- Snout -->
+              <ellipse cx="110" cy="105" rx="22" ry="16" fill="#fae6d3" />
+              <ellipse cx="110" cy="98" rx="7.5" ry="5.5" fill="#5b3428" />
+              <path d="M103 108 Q110 114 117 108" fill="none" stroke="#5b3428" stroke-width="3" stroke-linecap="round" />
+              <!-- Sparkling puppy eyes -->
+              <g class="bear-eyes">
+                <circle cx="84" cy="86" r="8.5" fill="#3a2018" />
+                <circle cx="81" cy="83" r="3" fill="#ffffff" />
+                <circle cx="87" cy="89" r="1.5" fill="#ffffff" />
+                <circle cx="136" cy="86" r="8.5" fill="#3a2018" />
+                <circle cx="133" cy="83" r="3" fill="#ffffff" />
+                <circle cx="139" cy="89" r="1.5" fill="#ffffff" />
+              </g>
+              <!-- Rosy cheeks -->
+              <ellipse cx="70" cy="98" rx="9" ry="5.5" fill="#ff8fab" opacity="0.7" />
+              <ellipse cx="150" cy="98" rx="9" ry="5.5" fill="#ff8fab" opacity="0.7" />
+              <!-- Paws holding heart -->
+              <ellipse cx="76" cy="146" rx="16" ry="13" fill="#d49562" />
+              <ellipse cx="144" cy="146" rx="16" ry="13" fill="#d49562" />
+              <path
+                class="pulse-heart"
+                d="M110 164 C110 164 86 148 86 133 C86 125 92 119 100 119 C105 119 108 122 110 125 C112 122 115 119 120 119 C128 119 134 125 134 133 C134 148 110 164 110 164 Z"
+                fill="#ff5c8a"
+              />
+            </svg>
+          </div>
+          <span class="sorry-tag">I'm Beary Sorry 🌹</span>
+        </div>
+      </div>
+
+      <h1 class="title">Have You Forgiven Me? 🥺💗</h1>
+      <p class="subtitle">
+        I didn't mean to make you upset at all. My little teddy heart feels super sad without your smile...
+        pretty please forgive me? 🌸
+      </p>
+
+      <!-- Interactive Playground: Bunny + Speech Bubble + Yes & No Buttons -->
+      <div id="playground" class="playground">
+        <!-- Bunny Reaction Zone -->
+        <div id="bunnyStage" class="bunny-stage" data-mood="idle">
+          <div id="bunnyBubble" class="speech-bubble">
+            <span id="bunnyText">Hii! Please forgive this bear &amp; click Yes~ 🐰💕</span>
+          </div>
+
+          <div class="bunny-visual-row">
+            <!-- Real internet bunny reaction GIF badge (updates when pleading/angry) -->
+            <div id="bunnyGifBadge" class="bunny-gif-badge hidden">
+              <img
+                id="bunnyMoodImg"
+                src="https://media.tenor.com/Wxe63y6jAvIAAAAM/cute-animals-baby-bunny.gif"
+                alt="Cute bunny reaction"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+
+            <!-- Interactive SVG Bunny Character (hops & physically grabs the YES button!) -->
+            <div id="bunnyActor" class="bunny-actor mood-idle">
+              <div class="anger-mark" aria-hidden="true">💢</div>
+              <svg viewBox="0 0 180 175" class="bunny-svg" aria-hidden="true">
+                <!-- Left & Right Ears -->
+                <g class="bunny-ear ear-left">
+                  <ellipse cx="64" cy="42" rx="15" ry="38" transform="rotate(-10 64 42)" fill="#ffffff" stroke="#f0c8d8" stroke-width="3" />
+                  <ellipse cx="64" cy="44" rx="8" ry="25" transform="rotate(-10 64 44)" fill="#ffb3c6" />
+                </g>
+                <g class="bunny-ear ear-right">
+                  <ellipse cx="116" cy="42" rx="15" ry="38" transform="rotate(10 116 42)" fill="#ffffff" stroke="#f0c8d8" stroke-width="3" />
+                  <ellipse cx="116" cy="44" rx="8" ry="25" transform="rotate(10 116 44)" fill="#ffb3c6" />
+                </g>
+                <!-- Body -->
+                <ellipse cx="90" cy="132" rx="40" ry="34" fill="#ffffff" stroke="#f0c8d8" stroke-width="3" />
+                <ellipse cx="90" cy="136" rx="23" ry="21" fill="#fff0f5" />
+                <!-- Head -->
+                <ellipse cx="90" cy="86" rx="46" ry="38" fill="#ffffff" stroke="#f0c8d8" stroke-width="3" />
+
+                <!-- Idle/Pleading Eyes -->
+                <g class="eyes-cute">
+                  <circle cx="71" cy="83" r="6.8" fill="#3a202c" />
+                  <circle cx="69" cy="80.5" r="2.5" fill="#ffffff" />
+                  <circle cx="73" cy="85.5" r="1.3" fill="#ffffff" />
+                  <circle cx="109" cy="83" r="6.8" fill="#3a202c" />
+                  <circle cx="107" cy="80.5" r="2.5" fill="#ffffff" />
+                  <circle cx="111" cy="85.5" r="1.3" fill="#ffffff" />
+                  <!-- Tiny sparkling tear when pleading -->
+                  <ellipse class="plead-tear" cx="65" cy="91" rx="3" ry="4" fill="#8fd3ff" opacity="0" />
+                  <ellipse class="plead-tear" cx="115" cy="91" rx="3" ry="4" fill="#8fd3ff" opacity="0" />
+                </g>
+
+                <!-- Cute Angry Brows & Eyes (shown in mood-angry) -->
+                <g class="eyes-angry">
+                  <path d="M61 73 L78 79" stroke="#4a2334" stroke-width="3.5" stroke-linecap="round" />
+                  <path d="M119 73 L102 79" stroke="#4a2334" stroke-width="3.5" stroke-linecap="round" />
+                  <circle cx="71" cy="84" r="6.2" fill="#3a202c" />
+                  <circle cx="69.5" cy="82" r="2" fill="#ffffff" />
+                  <circle cx="109" cy="84" r="6.2" fill="#3a202c" />
+                  <circle cx="107.5" cy="82" r="2" fill="#ffffff" />
+                </g>
+
+                <!-- Cheeks -->
+                <ellipse class="bunny-cheek" cx="56" cy="93" rx="8.5" ry="5" fill="#ff8fab" opacity="0.65" />
+                <ellipse class="bunny-cheek" cx="124" cy="93" rx="8.5" ry="5" fill="#ff8fab" opacity="0.65" />
+
+                <!-- Nose & Mouth -->
+                <ellipse cx="90" cy="90" rx="4.5" ry="3.2" fill="#ff7597" />
+                <path class="mouth-cute" d="M84 96 Q90 101 96 96" fill="none" stroke="#4a2334" stroke-width="2.6" stroke-linecap="round" />
+                <path class="mouth-angry" d="M83 99 Q90 93 97 99" fill="none" stroke="#4a2334" stroke-width="2.8" stroke-linecap="round" />
+
+                <!-- Paws -->
+                <ellipse class="paw paw-left" cx="54" cy="126" rx="13" ry="10" fill="#ffffff" stroke="#f0c8d8" stroke-width="3" />
+                <ellipse class="paw paw-right" cx="126" cy="126" rx="13" ry="10" fill="#ffffff" stroke="#f0c8d8" stroke-width="3" />
+
+                <!-- Cute feet -->
+                <ellipse cx="70" cy="162" rx="13" ry="8" fill="#ffffff" stroke="#f0c8d8" stroke-width="3" />
+                <ellipse cx="110" cy="162" rx="13" ry="8" fill="#ffffff" stroke="#f0c8d8" stroke-width="3" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Slot where YES button sits (and gets hugged/held by the angry bunny!) -->
+          <div id="yesHolder" class="yes-holder">
+            <div id="clickHerePointer" class="click-here-pointer hidden">
+              👇 CLICK HERE!! 💢
+            </div>
+            <button id="yesBtn" class="btn btn-yes" type="button">
+              Yes, I forgive you! 💖
+            </button>
+          </div>
+        </div>
+
+        <!-- Runaway NO Button -->
+        <div id="noSlot" class="no-slot">
+          <button id="noBtn" class="btn btn-no" type="button">
+            No 😤
+          </button>
+        </div>
+      </div>
+
+      <p id="hintFooter" class="hint-footer">
+        Psst... the bunny is watching carefully 👀🐰
+      </p>
+    </section>
+
+    <!-- ==================== STAGE 2: CELEBRATION & 2 DANCING TEDDY BEARS ==================== -->
+    <section id="celebrationStage" class="card celebration-card hidden" aria-live="polite">
+      <div class="card-stickers" aria-hidden="true">
+        <span class="sticker s-tl">🎉</span>
+        <span class="sticker s-tr">💖</span>
+      </div>
+      <div class="card-ribbon celebration-ribbon">🎉 Forgiven &amp; Happy Forever! 💖</div>
+
+      <h1 class="title celebration-title">YAY!! Thank You For Forgiving Me!! 🥰✨</h1>
+      <p class="subtitle celebration-subtitle">
+        Best feeling in the whole universe! Look how happy <strong>Pushkar</strong> &amp; <strong>Bhumika</strong> are — doing their cutest happy dance together!! 🐻🤍🐻‍❄️💃🕺
+      </p>
+
+      <!-- 2 Dancing Teddy Bears GIF (Female: Bhumika & Male: Pushkar) -->
+      <div class="dance-showcase">
+        <div class="polaroid-frame">
+          <div class="bear-badges">
+            <span class="badge badge-girl">🎀 Bhumika</span>
+            <span class="badge badge-heart">💗</span>
+            <span class="badge badge-boy">🎩 Pushkar</span>
+          </div>
+
+          <div id="danceDuoStage" class="dance-gif-wrap dance-duo-stage" role="button" tabindex="0" aria-label="Bhumika and Pushkar dancing together — tap for extra happy bounce">
+            <svg viewBox="0 0 360 245" class="dancing-bears-svg" aria-label="Bhumika and Pushkar teddy bears dancing together">
+              <defs>
+                <radialGradient id="girlFur" cx="45%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#ffeef4" />
+                </radialGradient>
+                <radialGradient id="boyFur" cx="45%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#dc9d69" />
+                  <stop offset="100%" stop-color="#b8733f" />
+                </radialGradient>
+                <linearGradient id="dressGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ff9ec0" />
+                  <stop offset="100%" stop-color="#ff6b9d" />
+                </linearGradient>
+                <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffc2d8" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#ffc2d8" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Soft dance floor shadows & glow -->
+              <ellipse cx="180" cy="204" rx="145" ry="20" fill="url(#floorGlow)" />
+              <ellipse cx="105" cy="202" rx="46" ry="8" fill="#f5c6d8" opacity="0.55" />
+              <ellipse cx="255" cy="202" rx="46" ry="8" fill="#e6c3b3" opacity="0.5" />
+
+              <!-- Floating musical notes & hearts -->
+              <text x="34" y="42" font-size="22" class="note-float n1">🎵</text>
+              <text x="306" y="44" font-size="22" class="note-float n2">🎶</text>
+              <text x="169" y="34" font-size="22" class="note-float n3">💖</text>
+              <text x="64" y="76" font-size="14" class="note-float n2">✨</text>
+              <text x="284" y="76" font-size="14" class="note-float n1">✨</text>
+
+              <!-- BHUMIKA (Girl teddy bear - left) -->
+              <g class="girl-bear-dance">
+                <!-- Ears -->
+                <circle cx="72" cy="70" r="19" fill="url(#girlFur)" stroke="#f2c4d6" stroke-width="2.8" />
+                <circle cx="72" cy="70" r="10" fill="#ffb3c8" />
+                <circle cx="136" cy="70" r="19" fill="url(#girlFur)" stroke="#f2c4d6" stroke-width="2.8" />
+                <circle cx="136" cy="70" r="10" fill="#ffb3c8" />
+
+                <!-- Cute Pink Ribbon Bow -->
+                <g transform="translate(132, 54) rotate(12)">
+                  <path d="M0 0 L-16 -10 L-14 10 Z" fill="#ff4b88" />
+                  <path d="M0 0 L16 -10 L14 10 Z" fill="#ff4b88" />
+                  <circle cx="0" cy="0" r="5" fill="#ff8fb6" />
+                </g>
+
+                <!-- Feet -->
+                <ellipse cx="86" cy="192" rx="14" ry="9.5" fill="url(#girlFur)" stroke="#f2c4d6" stroke-width="2.8" />
+                <ellipse cx="122" cy="192" rx="14" ry="9.5" fill="url(#girlFur)" stroke="#f2c4d6" stroke-width="2.8" />
+                <ellipse cx="86" cy="192" rx="7" ry="4.5" fill="#ffc2d6" />
+                <ellipse cx="122" cy="192" rx="7" ry="4.5" fill="#ffc2d6" />
+
+                <!-- Body & Twirling Dress -->
+                <ellipse cx="104" cy="152" rx="35" ry="33" fill="url(#girlFur)" stroke="#f2c4d6" stroke-width="2.8" />
+                <path d="M72 146 Q104 136 136 146 L146 184 Q104 193 62 184 Z" fill="url(#dressGrad)" />
+                <path d="M63 183 Q74 190 85 184 Q95 190 104 184 Q114 190 124 184 Q135 190 145 183" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+
+                <!-- Left waving arm -->
+                <ellipse cx="62" cy="134" rx="14" ry="9.5" transform="rotate(-38 62 134)" fill="url(#girlFur)" stroke="#f2c4d6" stroke-width="2.8" />
+                <!-- Inner paw reaching to hold Pushkar's paw -->
+                <ellipse cx="148" cy="144" rx="14" ry="9.5" transform="rotate(14 148 144)" fill="url(#girlFur)" stroke="#f2c4d6" stroke-width="2.8" />
+
+                <!-- Head -->
+                <ellipse cx="104" cy="102" rx="44" ry="37" fill="url(#girlFur)" stroke="#f2c4d6" stroke-width="2.8" />
+                <!-- Snout -->
+                <ellipse cx="104" cy="111" rx="16" ry="11.5" fill="#fff8fb" />
+                <!-- Happy Eyes + Eyelashes -->
+                <path d="M78 97 Q85 89 92 97" fill="none" stroke="#4a2636" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M116 97 Q123 89 130 97" fill="none" stroke="#4a2636" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M76 94 L72 90" stroke="#4a2636" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M132 94 L136 90" stroke="#4a2636" stroke-width="2.2" stroke-linecap="round" />
+                <!-- Rosy Cheeks -->
+                <ellipse cx="72" cy="107" rx="8" ry="4.8" fill="#ff85ad" opacity="0.72" />
+                <ellipse cx="136" cy="107" rx="8" ry="4.8" fill="#ff85ad" opacity="0.72" />
+                <!-- Nose & Smile -->
+                <ellipse cx="104" cy="106" rx="5.2" ry="3.8" fill="#5e342b" />
+                <path d="M97 113 Q104 119 111 113" fill="none" stroke="#5e342b" stroke-width="2.6" stroke-linecap="round" />
+              </g>
+
+              <!-- PUSHKAR (Boy teddy bear - right) -->
+              <g class="boy-bear-dance">
+                <!-- Ears -->
+                <circle cx="224" cy="70" r="19" fill="url(#boyFur)" />
+                <circle cx="224" cy="70" r="10" fill="#f6d2af" />
+                <circle cx="288" cy="70" r="19" fill="url(#boyFur)" />
+                <circle cx="288" cy="70" r="10" fill="#f6d2af" />
+
+                <!-- Feet -->
+                <ellipse cx="238" cy="192" rx="14" ry="9.5" fill="#b8733f" />
+                <ellipse cx="274" cy="192" rx="14" ry="9.5" fill="#b8733f" />
+                <ellipse cx="238" cy="192" rx="7" ry="4.5" fill="#f6d2af" />
+                <ellipse cx="274" cy="192" rx="7" ry="4.5" fill="#f6d2af" />
+
+                <!-- Body -->
+                <ellipse cx="256" cy="153" rx="38" ry="35" fill="url(#boyFur)" />
+                <ellipse cx="256" cy="157" rx="24" ry="23" fill="#fae2ca" />
+
+                <!-- Cute Mint Bowtie -->
+                <g transform="translate(256, 134)">
+                  <path d="M0 0 L-15 -8 L-15 8 Z" fill="#4cd7e0" />
+                  <path d="M0 0 L15 -8 L15 8 Z" fill="#4cd7e0" />
+                  <circle cx="0" cy="0" r="4.8" fill="#2cb1e8" />
+                </g>
+
+                <!-- Inner paw holding Bhumika's paw -->
+                <ellipse cx="212" cy="144" rx="14" ry="9.5" transform="rotate(-14 212 144)" fill="url(#boyFur)" />
+                <!-- Right waving arm -->
+                <ellipse cx="298" cy="134" rx="14" ry="9.5" transform="rotate(38 298 134)" fill="url(#boyFur)" />
+
+                <!-- Head -->
+                <ellipse cx="256" cy="102" rx="44" ry="37" fill="url(#boyFur)" />
+                <!-- Snout -->
+                <ellipse cx="256" cy="111" rx="17" ry="12" fill="#fae2ca" />
+                <!-- Happy Eyes -->
+                <path d="M230 97 Q237 89 244 97" fill="none" stroke="#3d2016" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M268 97 Q275 89 282 97" fill="none" stroke="#3d2016" stroke-width="3.2" stroke-linecap="round" />
+                <!-- Rosy Cheeks -->
+                <ellipse cx="224" cy="107" rx="8" ry="4.8" fill="#ff85ad" opacity="0.65" />
+                <ellipse cx="288" cy="107" rx="8" ry="4.8" fill="#ff85ad" opacity="0.65" />
+                <!-- Nose & Smile -->
+                <ellipse cx="256" cy="106" rx="5.6" ry="4.1" fill="#472316" />
+                <path d="M249 113 Q256 119 263 113" fill="none" stroke="#472316" stroke-width="2.6" stroke-linecap="round" />
+              </g>
+
+              <!-- Glowing Heart Between Their Holding Paws -->
+              <path
+                class="duo-center-heart"
+                d="M180 154 C180 154 166 144 166 135 C166 130 170 126 175 126 C178 126 179.5 128 180 130 C180.5 128 182 126 185 126 C190 126 194 130 194 135 C194 144 180 154 180 154 Z"
+                fill="#ff4b88"
+              />
+
+              <!-- Clear Name Labels Under Each Bear -->
+              <rect x="61" y="211" width="88" height="24" rx="12" fill="#ffe3ee" stroke="#ffb8d2" stroke-width="1.5" />
+              <text x="105" y="227" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13.5" font-weight="700" fill="#c2356b">Bhumika 🎀</text>
+
+              <rect x="211" y="211" width="88" height="24" rx="12" fill="#e2f5ff" stroke="#b5e3ff" stroke-width="1.5" />
+              <text x="255" y="227" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13.5" font-weight="700" fill="#2c6d99">Pushkar 🎩</text>
+            </svg>
+          </div>
+
+          <div class="bear-names-strip">
+            <span class="bear-name girl-name">Bhumika 💕</span>
+            <span class="and-amp">&amp;</span>
+            <span class="bear-name boy-name">Pushkar 💙</span>
+          </div>
+          <p class="polaroid-caption">🎶 Pushkar &amp; Bhumika’s Happy Dance! 🎶</p>
+        </div>
+      </div>
+
+      <div class="celebration-actions">
+        <button id="hugBtn" class="btn btn-yes btn-hug" type="button">
+          Send Extra Bear Hugs! 🤗 (<span id="hugCount">0</span>)
+        </button>
+        <button id="replayBtn" class="btn btn-replay" type="button">
+          Replay Cute Story ↺
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
